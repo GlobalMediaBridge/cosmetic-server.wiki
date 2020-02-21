@@ -230,4 +230,4 @@ class DisplayPictureScreen extends StatelessWidget {
 ```
 
 ## 실행 화면
-![실행](https://i.imgur.com/rDCIxpo.gif) ![촬영](https://i.imgur.com/Azqqzgv.gif)
+![실행](https://i.imgur.com/rDCIxpo.gif)![촬영](https://i.imgur.com/Azqqzgv.gif)
