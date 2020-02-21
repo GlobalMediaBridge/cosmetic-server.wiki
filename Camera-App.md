@@ -107,13 +107,34 @@ import 'package:camera/camera.dart';
 import 'package:path/path.dart' show join;
 import 'package:path_provider/path_provider.dart';
 ```
-
-이제 카메라가 `TakePictureScreen`로 전달되었기 때문에 그걸 받아오는 코드가 필요하다. `TakePictureScreen` 클래스 안에 작성해준다.
+카메라가 `TakePictureScreen`로 전달되었기 때문에 그걸 받아오는 코드가 필요하다. `TakePictureScreen` 클래스 안에 작성해준다.
 ```dart
-final CameraDescription camera;
+  final CameraDescription camera;
 
-const TakePictureScreen({
-  Key key,
-  @required this.camera,
-}) : super(key: key);
+  const TakePictureScreen({
+    Key key,
+    @required this.camera,
+  }) : super(key: key);
+```
+이제 상태를 가질 수 있는`_TakePictureScreenState` 클래스에서 카메라 컨트롤러를 생성해서 설정해주면 된다. `initState`에서 카메라 컨트롤러를 만들어주는데 아까 받아온 카메라를 `widget.camera`로 전달해주면된다. 추가적으로 해상도를 medium으로 설정해주었다. 그리고 컨트롤러를 시작해서 `Future`안에 담아두었다. 이 역시 시간이 오래걸리기 때문에 일단 `_initializeControllerFutre`안에 담아두겠다. `async`, `await`키워드를 사용하지 않았기 때문에 아직 기다리지 않는다. 그리고 화면이 사라지는 경우 컨트롤러를 지워주기 위해 `dispose`도 작성해준다.
+```dart
+  CameraController _controller;
+  Future<void> _initializeControllerFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = CameraController(
+      widget.camera,
+      ResolutionPreset.medium,
+    );
+
+    _initializeControllerFuture = _controller.initialize();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 ```
