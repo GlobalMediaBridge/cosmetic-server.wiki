@@ -33,4 +33,5 @@
 
 stride를 1을 주고 pooling을 사용하지 않는다면 입력의 차원을 유지할 수 있지만 현실적으로 연산량을 감당하기 힘들고 불필요한 정보를 제거하지 못해 정보의 밀도를 높일 수 없다. 그래서 일반적으로 convolution을 진행한 뒤 줄어든 차원을 다시 원래 크기로 되돌리는 upsampling과정이 추가된다.
 > convolution과 pooling을 통해 차원을 줄여나가는 것을 downsampling 또는 인코더라하고 줄어든 차원을 다시 원래 차원으로 되돌리는 것을 upsampling 또는 디코더라고 한다. 
+ 
 마지막으로 일반적인 CNN 모델은 마지막에 2차원 행렬의 데이터를 펼쳐서 벡터형태로 만든뒤 fully connected layer를 통해 분류작업을 진행한다. 이렇게 될 경우 픽셀의 위치정보가 전부 사라지게 되므로 CNN 만을 이용해서 분류작업을 하는 모델이 FCN (Fully Convolutional Network)이다. flat하게 펼치는 대신 1x1 Convolution layer를 이용한다.
