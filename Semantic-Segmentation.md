@@ -1,1 +1,36 @@
-ㅎㅇ
+컴퓨터 비전 분야에서 이미지의 의미를 파악하려는 노력은 계속 되어왔다. 머신러닝의 Convolution Neural Network가 나온 뒤로 폭발적으로 발전하게 되었다. 이미지의 의미를 파악하는 것은 얻어내는 결과에 따라 여러 종류로 나뉘게 된다.
+
+## N개의 종류를 분류할 때
+![](https://miro.medium.com/max/3660/1*Hz6t-tokG1niaUfmcysusw.jpeg)
+> [출처](https://medium.com/zylapp/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
+1. 한 가지 종류를 분류
+2. 한 가지 종류를 사각박스로 위치와 함께 분류
+3. 여러 가지 종류를 사각박스로 위치와 함께 분류
+4. 여러 가지 종류를 픽셀단위로 분류
+
+이 때 각각의 결과는 다음과 같다.
+1. N차원의 벡터에서 결정된 종류의 차원은 1 나머지는 0
+2. 1번의 결과 + 결정된 종류의 좌상단좌표, 너비, 높이
+3. x개의 물체를 찾을 수 있다고 가정했을 때 x개의 2번의 결과
+4. 입력으로 들어온 이미지 크기와 같은 크기의 행렬 n개 차원 각 차원별로 해당 종류가 위치한 픽셀은 1 아니면 0
+
+우리는 단순히 사각박스로 위치를 얻는 것이 아닌 픽셀단위로 위치정보를 얻어내야 하기 때문에 semantic segmentation을 이용한다.
+
+## Semantic Segmantation 이해
+
+**Input**: RGB color 이미지 (height X width X 3) 또는 흑백 (height X width X 1) 이미지 
+
+**Output**: 각 필셀별 어느 class 에 속하는지 나타내는 레이블을 나타낸 Segmentation Map 
+
+![](https://www.jeremyjordan.me/content/images/2018/05/Screen-Shot-2018-05-17-at-9.02.15-PM.png)
+단순화된 이미지이며 실제로는 같은 해상도의 결과를 나타냄
+![](https://miro.medium.com/max/1220/1*lZEdphf72ZMwOhsDq-eEfg.png)
+> [출처](https://www.jeremyjordan.me/semantic-segmentation) 
+결과를 실제로 살펴보면 이런 모습이다.
+
+## FCN (Fully Convolutional Network)
+이미지를 분석하기 위해서 convolution 네트워크를 사용하게 되는데 일반적인 convolution 모델은 파라미터를 줄이고 차원을 줄이는 layer들을 가지고 있기 때문에 실제 픽셀 위치를 기억해야하는 sematic segmentation에 적합하지 않다.
+
+stride를 1을 주고 pooling을 사용하지 않는다면 입력의 차원을 유지할 수 있지만 현실적으로 연산량을 감당하기 힘들고 불필요한 정보를 제거하지 못해 정보의 밀도를 높일 수 없다. 그래서 일반적으로 convolution을 진행한 뒤 줄어든 차원을 다시 원래 크기로 되돌리는 upsampling과정이 추가된다.
+> convolution과 pooling을 통해 차원을 줄여나가는 것을 downsampling 또는 인코더라하고 줄어든 차원을 다시 원래 차원으로 되돌리는 것을 upsampling 또는 디코더라고 한다. 
+마지막으로 일반적인 CNN 모델은 마지막에 2차원 행렬의 데이터를 펼쳐서 벡터형태로 만든뒤 fully connected layer를 통해 분류작업을 진행한다. 이렇게 될 경우 픽셀의 위치정보가 전부 사라지게 되므로 CNN 만을 이용해서 분류작업을 하는 모델이 FCN (Fully Convolutional Network)이다. flat하게 펼치는 대신 1x1 Convolution layer를 이용한다.
