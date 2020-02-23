@@ -29,6 +29,8 @@
 결과를 실제로 살펴보면 이런 모습이다.
 
 ## FCN (Fully Convolutional Network)
+
+> 출처 [Fully Convolutional Network for Semantic Segmentaion](https://people.eecs.berkeley.edu/~jonlong/long_shelhamer_fcn.pdf)
 이미지를 분석하기 위해서 convolution 네트워크를 사용하게 되는데 일반적인 convolution 모델은 파라미터를 줄이고 차원을 줄이는 layer들을 가지고 있기 때문에 실제 픽셀 위치를 기억해야하는 sematic segmentation에 적합하지 않다.
 
 stride를 1을 주고 pooling을 사용하지 않는다면 입력의 차원을 유지할 수 있지만 현실적으로 연산량을 감당하기 힘들고 불필요한 정보를 제거하지 못해 정보의 밀도를 높일 수 없다. 그래서 일반적으로 convolution을 진행한 뒤 줄어든 차원을 다시 원래 크기로 되돌리는 upsampling과정이 추가된다.
@@ -56,6 +58,7 @@ stride를 1을 주고 pooling을 사용하지 않는다면 입력의 차원을 �
 
 ## Atrous Convolution
 
+> 출처 [Learning Deconvolution Network for Semantic Segmentation](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Noh_Learning_Deconvolution_Network_ICCV_2015_paper.pdf)
 > [출처](https://towardsdatascience.com/types-of-convolutions-in-deep-learning-717013397f4d)
 
 convolution을 사용하고 pooling을 사용하면 결국 resolution은 줄어들게 된다. 그렇기 때문에 정보의 손실을 막으면서 정보의 깊이를 더하기 위해 Atrous convolution을 사용한다.
@@ -101,3 +104,16 @@ x7, 0, x8, 0, x9
 ```
 
 그러면 3x3 크기의 kernal로 5x5 크기의 kernal과 같은 효과를 만들어 낼 수 있다.
+
+## UnPooling
+
+>출처 [2015 ICCV] [DeconvNet]
+[Learning Deconvolution Network for Semantic Segmentation](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Noh_Learning_Deconvolution_Network_ICCV_2015_paper.pdf)
+
+기존 semantic segmentation에서는 파악하려는 물체의 크기를 미리 정해주기 때문에 큰 물체나 작은 물체중 놓치는 것이 발생하게 된다.
+
+그래서 1x1 크기의 convolution 피처맵을 만들어서 다시 upsampling을 진행하게 된다. 이 때 효과적으로 upsampling을 진행하기 위해서 unpooling이라는 기술을 적용하는데 deconvolution과 다르게 max 풀링은 어떤 값이 max로 선택되어서 줄어든 것인지 알 수 없으면 도저히 진행할 방법이 없다. 그래서 downsampling 과정에서 풀링하는 곳에서 어떤 값이 max로 선택되었는 지를 switch variables라는 값으로 기억해두었다가 unpooling을 진행할 때 사용하게 된다. 그래서 downsampling과 upsampling이 반드시 대칭의 모습을 이루게 된다.
+![](https://miro.medium.com/max/1434/1*LW8Anre45o9nfamxIVTY8Q.png)
+![](https://miro.medium.com/max/693/1*8RHLqbd2UJshkoDfZMdOmg.png)
+
+pooling은 의미있는 정보를 선별하는 과정이기 때문에 어떤값이 의미있는 지 기억해서 unpooling을 하게 되면 더 좋은 성능을 낼 수 있다.
