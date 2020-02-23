@@ -124,3 +124,15 @@ x7, 0, x8, 0, x9
 ![](https://miro.medium.com/max/693/1*8RHLqbd2UJshkoDfZMdOmg.png)
 
 pooling은 의미있는 정보를 선별하는 과정이기 때문에 어떤값이 의미있는 지 기억해서 unpooling을 하게 되면 더 좋은 성능을 낼 수 있다.
+
+## Atrous Spatial Pyramid Pooling (ASPP)
+
+> 출처 [DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs](https://arxiv.org/abs/1606.00915)
+
+구글의 inception 모델은 커널 사이즈를 달리해서 다수의 cnn을 진행한뒤 합치는 컨셉을 갖고 있다. 이를 atrous convolution으로 적용한 것이 Atrous Spatioal Pyramid Pooling이다.
+
+커널사이즈가 3x3이면 연산해야하는 파라미터의 수는 9개이다. 5x5라면 25이고 7x7이라면 49가 될 것이다. 이렇게 커널사이즈를 달리해서 receptive field 를 정하고 큰 물체인 경우와 작은 물체인 경우를 달리해서 파악할 수 있다. 커널사이즈에 따라 파라미터 수가 급증하기 때문에 현실적으로 연산이 어렵다.
+
+큰 resolution의 강아지 사진이 있다고 가정하자. 이를 파악하기 위해선 큰 사이즈의 커널로 cnn을 진행해야할 것이다. 하지만 해당 사진의 크기를 단순히 줄인다고 해도 우리는 해당 사진이 강아지 사진임을 파악할 수 있다. 즉 큰 사이즈의 커널로 진행하는 것이 아닌 강아지 자체가 작아진 것과 같은 효과를 내도록 하는 것이다. 커널의 크기를 키울 때 Atrous Convolution을 적용하면 같은 개수의 파라미터로 큰 사이즈의 커널을 적용한 것과 같은 효과를 낼 수 있다.
+
+![](http://liangchiehchen.com/fig/deeplab_aspp.jpg)
