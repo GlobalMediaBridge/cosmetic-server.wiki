@@ -136,3 +136,6 @@ pooling은 의미있는 정보를 선별하는 과정이기 때문에 어떤값�
 큰 resolution의 강아지 사진이 있다고 가정하자. 이를 파악하기 위해선 큰 사이즈의 커널로 cnn을 진행해야할 것이다. 하지만 해당 사진의 크기를 단순히 줄인다고 해도 우리는 해당 사진이 강아지 사진임을 파악할 수 있다. 즉 큰 사이즈의 커널로 진행하는 것이 아닌 강아지 자체가 작아진 것과 같은 효과를 내도록 하는 것이다. 커널의 크기를 키울 때 Atrous Convolution을 적용하면 같은 개수의 파라미터로 큰 사이즈의 커널을 적용한 것과 같은 효과를 낼 수 있다.
 
 ![](http://liangchiehchen.com/fig/deeplab_aspp.jpg)
+![](https://cdn.analyticsvidhya.com/wp-content/uploads/2019/01/semantic_8.png)
+
+이처럼 다양한 크기의 atrous convolution을 사용해서 진행해서 합쳐주는 방식을 사용해서 성능을 크게 높였다.
