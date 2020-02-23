@@ -107,6 +107,11 @@ x7, 0, x8, 0, x9
 
 그러면 3x3 크기의 kernal로 5x5 크기의 kernal과 같은 효과를 만들어 낼 수 있다.
 
+## Conditional Random Field
+딥러닝과는 무관하지만 물체의 윤곽선을 잘 알기 위해 딥러닝으로 semantic segmentation을 사용하기 이전에 사용하던 컴퓨터 비전 방식을 추가로 활용한 것이다.
+
+각 픽셀단위로 label을 분류할 때 녹색은 나무일 확률이 높고, 파란색은 하늘일 확률이 높은 **확률 정보**를 unary term이라고 한다. 그리고 인접한 픽셀은 같은 class일 확률이 높을 거라고 생각하는 **확률 정보** pairwise term이 있다. 이 두 정보를 입력해주고 CRF를 사용하면 물체의 윤곽선을 더 잘 잡아낼 수 있게 된다.
+
 ## UnPooling
 
 >출처 [2015 ICCV] [DeconvNet]
