@@ -51,6 +51,8 @@ stride를 1을 주고 pooling을 사용하지 않는다면 입력의 차원을 �
 
 ## Atrous Convolution
 
+> [출처](https://towardsdatascience.com/types-of-convolutions-in-deep-learning-717013397f4d)
+
 convolution을 사용하고 pooling을 사용하면 결국 resolution은 줄어들게 된다. 그렇기 때문에 정보의 손실을 막으면서 정보의 깊이를 더하기 위해 Atrous convolution을 사용한다.
 
 ### 일반적인 Convolution 의 모습
@@ -66,8 +68,6 @@ output : 5x5
 ```
 
 ### Atrous Convolution 의 모습
-
-> [출처](https://towardsdatascience.com/types-of-convolutions-in-deep-learning-717013397f4d)
 
 ![](https://miro.medium.com/max/494/1*SVkgHoFoiMZkjy54zM_SUw.gif)
 
