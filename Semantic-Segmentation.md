@@ -139,3 +139,14 @@ pooling은 의미있는 정보를 선별하는 과정이기 때문에 어떤값�
 ![](https://cdn.analyticsvidhya.com/wp-content/uploads/2019/01/semantic_8.png)
 
 이처럼 다양한 크기의 atrous convolution을 사용해서 진행해서 합쳐주는 방식을 사용해서 성능을 크게 높였다.
+
+## Full-Resolution Residual Unit (FRRU)
+
+> 출처 [Full-Resolution Residual Networks for Semantic Segmentation in Street Scenes](https://arxiv.org/abs/1611.08323)
+
+결국 downsampling이 진행되면 기존 resolution에서 많은 정보를 잃게 된다. 그래서 기존 resolution을 그대로 진행하는 layer와 일반적으로 downsampling과 upsampling이 진행되는 layer를 함께 학습시키는 것이 FRRU이다.
+
+![](https://miro.medium.com/max/608/1*LlYK2Pjemx3kNC61yVV-yA.png)
+
+기존 resolution을 유지하기 때문에 세세한 부분까지 잘 잡아내 주었다.
+
