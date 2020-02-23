@@ -67,6 +67,8 @@ output : 5x5
 
 ### Atrous Convolution 의 모습
 
+> [출처](https://towardsdatascience.com/types-of-convolutions-in-deep-learning-717013397f4d)
+
 ![](https://miro.medium.com/max/494/1*SVkgHoFoiMZkjy54zM_SUw.gif)
 
 ```
