@@ -35,3 +35,16 @@ stride를 1을 주고 pooling을 사용하지 않는다면 입력의 차원을 �
 > convolution과 pooling을 통해 차원을 줄여나가는 것을 downsampling 또는 인코더라하고 줄어든 차원을 다시 원래 차원으로 되돌리는 것을 upsampling 또는 디코더라고 한다. 
  
 마지막으로 일반적인 CNN 모델은 마지막에 2차원 행렬의 데이터를 펼쳐서 벡터형태로 만든뒤 fully connected layer를 통해 분류작업을 진행한다. 이렇게 될 경우 픽셀의 위치정보가 전부 사라지게 되므로 CNN 만을 이용해서 분류작업을 하는 모델이 FCN (Fully Convolutional Network)이다. flat하게 펼치는 대신 1x1 Convolution layer를 이용한다.
+
+## Fully Connected Layer -> Fully Convolutional Network
+
+예를들어 256x256x3 크기의 이미지를 convolution을 통해 10x10x100 크기의 feature 맵을 만들고 flat하게 펼쳐서 10000 -> 4096 -> 22 로 가는 dense layer를 거친다고 해보자. 이를 하기 위해선 10x10x100 크기를 10000개의 뉴런으로 펼치고 10000x4096의 행렬을 곱해서 layer를 진행해가면 4096개로 줄여나갈 수 있다. 그 다음 4096x22 행렬을 곱하는 식으로 일반적인 fully connected layer를 사용할 수 있는데 이를 convolution을 이용해서 동일한 효과를 낼 수 있다.  
+
+10x10x100 크기의 feature맵에 10x10x100 크기의 커널을 이용해 convolution을 진행하면 결과가 1x1x1 크기의 값이 나오게 된다. 만약 이런 커널을 4096개의 channel로 진행한다면 1x1x4096 의 결과가 나오게 될 것이다. 이것은 flat하게 펼쳐서 fully connected layer를 진행한 것과 동일한 효과를 나타낸다. 이 후에 1x1 convolution을 22channel로 진행하면 1x1x22 크기의 값이 나오게 되면서 기존의 결과를 90도 회전시킨 것과 같은 결과를 보여준다.  
+
+> fully connected layer : [0,0,1, ... , 0] 22차원 one-hot vector  
+> fully convolutaion layer : [[0],[0],[1], ... , [0]] 1x1x22 3차원 matrix
+
+이렇게 한다면 인풋 이미지의 사이즈가 커졌을 때 input 사이즈에 비례하게 output 사이즈를 만들어내는 convolution의 특징과 함께 마지막 결과가 NxMx22 사이즈의 결과가 나오게 될 것이다. 인풋이미지보다는 사이즈가 작지만 위치정보를 포함하는 결과를 만들어낼 수 있다.
+
+하지만 결과적으로 우리가 원하는 것은 인풋이미지와 동일한 사이즈의 아웃풋 matrix이기 때문에 upsampling과정이 필요하다. 이는 convolution을 역으로 진행한 deconvolution을 이용해서 진행할 수 있다. 이런 deconvolution을 마지막에 진행하는 것이 아닌 인풋이미지의 1/8 사이즈가 되었을 때 진행시켜서 최종 결과와 합쳐주는 것이 FCN-8s 이다. (1/16 때 진행하면 FCN-16s)
