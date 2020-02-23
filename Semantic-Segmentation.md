@@ -30,7 +30,9 @@
 
 ## FCN (Fully Convolutional Network)
 
-> 출처 [Fully Convolutional Network for Semantic Segmentaion](https://people.eecs.berkeley.edu/~jonlong/long_shelhamer_fcn.pdf)
+> 출처 [Fully Convolutional Network for Semantic Segmentaion]
+
+(https://people.eecs.berkeley.edu/~jonlong/long_shelhamer_fcn.pdf)
 이미지를 분석하기 위해서 convolution 네트워크를 사용하게 되는데 일반적인 convolution 모델은 파라미터를 줄이고 차원을 줄이는 layer들을 가지고 있기 때문에 실제 픽셀 위치를 기억해야하는 sematic segmentation에 적합하지 않다.
 
 stride를 1을 주고 pooling을 사용하지 않는다면 입력의 차원을 유지할 수 있지만 현실적으로 연산량을 감당하기 힘들고 불필요한 정보를 제거하지 못해 정보의 밀도를 높일 수 없다. 그래서 일반적으로 convolution을 진행한 뒤 줄어든 차원을 다시 원래 크기로 되돌리는 upsampling과정이 추가된다.
