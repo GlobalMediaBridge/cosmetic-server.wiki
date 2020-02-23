@@ -112,7 +112,7 @@ x7, 0, x8, 0, x9
 >출처 [2015 ICCV] [DeconvNet]
 [Learning Deconvolution Network for Semantic Segmentation](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Noh_Learning_Deconvolution_Network_ICCV_2015_paper.pdf)
 
-기존 semantic segmentation에서는 파악하려는 물체의 크기를 미리 정해주기 때문에 큰 물체나 작은 물체중 놓치는 것이 발생하게 된다.
+기존 semantic segmentation에서는 어느 정도 크기에서 물체를 파악하려는 지에 대한 receptive field 값을 미리 정해주기 때문에 큰 물체나 작은 물체중 놓치는 것이 발생하게 된다.
 
 그래서 1x1 크기의 convolution 피처맵을 만들어서 다시 upsampling을 진행하게 된다. 이 때 효과적으로 upsampling을 진행하기 위해서 unpooling이라는 기술을 적용하는데 deconvolution과 다르게 max 풀링은 어떤 값이 max로 선택되어서 줄어든 것인지 알 수 없으면 도저히 진행할 방법이 없다. 그래서 downsampling 과정에서 풀링하는 곳에서 어떤 값이 max로 선택되었는 지를 switch variables라는 값으로 기억해두었다가 unpooling을 진행할 때 사용하게 된다. 그래서 downsampling과 upsampling이 반드시 대칭의 모습을 이루게 된다.
 ![](https://miro.medium.com/max/1434/1*LW8Anre45o9nfamxIVTY8Q.png)
