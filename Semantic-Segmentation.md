@@ -47,7 +47,10 @@ stride를 1을 주고 pooling을 사용하지 않는다면 입력의 차원을 �
 
 이렇게 한다면 인풋 이미지의 사이즈가 커졌을 때 input 사이즈에 비례하게 output 사이즈를 만들어내는 convolution의 특징과 함께 마지막 결과가 NxMx22 사이즈의 결과가 나오게 될 것이다. 인풋이미지보다는 사이즈가 작지만 위치정보를 포함하는 결과를 만들어낼 수 있다.
 
-하지만 결과적으로 우리가 원하는 것은 인풋이미지와 동일한 사이즈의 아웃풋 matrix이기 때문에 upsampling과정이 필요하다. 이는 convolution을 역으로 진행한 deconvolution을 이용해서 진행할 수 있다. 이런 deconvolution을 마지막에 진행하는 것이 아닌 인풋이미지의 1/8 사이즈가 되었을 때 진행시켜서 최종 결과와 합쳐주는 것이 FCN-8s 이다. (1/16 때 진행하면 FCN-16s)
+하지만 결과적으로 우리가 원하는 것은 인풋이미지와 동일한 사이즈의 아웃풋 matrix이기 때문에 upsampling과정이 필요하다. 이는 convolution을 역으로 진행한 deconvolution을 이용해서 진행할 수 있다.
+### deconvolution의 모습
+![](https://miro.medium.com/max/494/1*Lpn4nag_KRMfGkx1k6bV-g.gif)
+이런 deconvolution을 마지막에 진행하는 것이 아닌 인풋이미지의 1/8 사이즈가 되었을 때 진행시켜서 최종 결과와 합쳐주는 것이 FCN-8s 이다. (1/16 때 진행하면 FCN-16s)
 
 ## Atrous Convolution
 
