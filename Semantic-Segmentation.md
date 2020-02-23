@@ -48,3 +48,49 @@ stride를 1을 주고 pooling을 사용하지 않는다면 입력의 차원을 �
 이렇게 한다면 인풋 이미지의 사이즈가 커졌을 때 input 사이즈에 비례하게 output 사이즈를 만들어내는 convolution의 특징과 함께 마지막 결과가 NxMx22 사이즈의 결과가 나오게 될 것이다. 인풋이미지보다는 사이즈가 작지만 위치정보를 포함하는 결과를 만들어낼 수 있다.
 
 하지만 결과적으로 우리가 원하는 것은 인풋이미지와 동일한 사이즈의 아웃풋 matrix이기 때문에 upsampling과정이 필요하다. 이는 convolution을 역으로 진행한 deconvolution을 이용해서 진행할 수 있다. 이런 deconvolution을 마지막에 진행하는 것이 아닌 인풋이미지의 1/8 사이즈가 되었을 때 진행시켜서 최종 결과와 합쳐주는 것이 FCN-8s 이다. (1/16 때 진행하면 FCN-16s)
+
+## Atrous Convolution
+
+convolution을 사용하고 pooling을 사용하면 결국 resolution은 줄어들게 된다. 그렇기 때문에 정보의 손실을 막으면서 정보의 깊이를 더하기 위해 Atrous convolution을 사용한다.
+
+### 일반적인 Convolution 의 모습
+
+![](https://miro.medium.com/max/494/1*1okwhewf5KCtIPaFib4XaA.gif)
+
+```
+input : 5x5 matrix
+kernal : 3x3
+stride : 1
+padding : 1
+output : 5x5
+```
+
+### Atrous Convolution 의 모습
+
+![](https://miro.medium.com/max/494/1*SVkgHoFoiMZkjy54zM_SUw.gif)
+
+```
+input : 5x5 matrix
+kernal : 3x3
+stride : 1
+padding : 1
+rate : 2
+output : 5x5
+```
+
+위와 동일하나 kernal을 만들때 이전 커널 모습이 아래와 같다면
+```
+x1, x2, x3
+x4, x5, x6
+x7, x8, x9
+```
+atrous convolution을 진행하기 위해 dilation rate 값을 이용한다. rate에 따라 커널을 삼각대 펼치듯이 더 펼쳐주는 것을 의미한다.
+```
+x1, 0, x2, 0, x3
+0,  0,  0, 0,  0
+x4, 0, x5, 0, x6
+0,  0,  0, 0,  0
+x7, 0, x8, 0, x9
+```
+
+그러면 3x3 크기의 kernal로 5x5 크기의 kernal과 같은 효과를 만들어 낼 수 있다.
