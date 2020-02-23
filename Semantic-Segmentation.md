@@ -50,6 +50,8 @@ stride를 1을 주고 pooling을 사용하지 않는다면 입력의 차원을 �
 하지만 결과적으로 우리가 원하는 것은 인풋이미지와 동일한 사이즈의 아웃풋 matrix이기 때문에 upsampling과정이 필요하다. 이는 convolution을 역으로 진행한 deconvolution을 이용해서 진행할 수 있다.
 ### deconvolution의 모습
 ![](https://miro.medium.com/max/494/1*Lpn4nag_KRMfGkx1k6bV-g.gif)
+> 아래의 파란 이미지에서 위의 초록 이미지로 진행되는 것
+
 이런 deconvolution을 마지막에 진행하는 것이 아닌 인풋이미지의 1/8 사이즈가 되었을 때 진행시켜서 최종 결과와 합쳐주는 것이 FCN-8s 이다. (1/16 때 진행하면 FCN-16s)
 
 ## Atrous Convolution
