@@ -43,7 +43,7 @@ stride를 1을 주고 pooling을 사용하지 않는다면 입력의 차원을 �
 10x10x100 크기의 feature맵에 10x10x100 크기의 커널을 이용해 convolution을 진행하면 결과가 1x1x1 크기의 값이 나오게 된다. 만약 이런 커널을 4096개의 channel로 진행한다면 1x1x4096 의 결과가 나오게 될 것이다. 이것은 flat하게 펼쳐서 fully connected layer를 진행한 것과 동일한 효과를 나타낸다. 이 후에 1x1 convolution을 22channel로 진행하면 1x1x22 크기의 값이 나오게 되면서 기존의 결과를 90도 회전시킨 것과 같은 결과를 보여준다.  
 
 > fully connected layer : [0,0,1, ... , 0] 22차원 one-hot vector  
-> fully convolutaion layer : [[0],[0],[1], ... , [0]] 1x1x22 3차원 matrix
+> fully convolutaion layer : [\[0],[0],[1], ... , [0]\] 1x1x22 3차원 matrix
 
 이렇게 한다면 인풋 이미지의 사이즈가 커졌을 때 input 사이즈에 비례하게 output 사이즈를 만들어내는 convolution의 특징과 함께 마지막 결과가 NxMx22 사이즈의 결과가 나오게 될 것이다. 인풋이미지보다는 사이즈가 작지만 위치정보를 포함하는 결과를 만들어낼 수 있다.
 
