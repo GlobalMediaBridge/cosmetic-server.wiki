@@ -22,9 +22,18 @@ File _image;
 
 `FloatingActionButton`을 만들고 버튼이 눌렸을 때 이미지를 가져오는 함수를 실행하도록 한다. class내부에서 이미지를 가져오는 함수 `getImage`를 만들어준다.
 
-```dart
-void getImage(){
+이미지를 갤러리에서 가져온다던가 카메라로 찍은 이미지를 가져오는 행위는 오래걸리는 작업이다. 오래걸리는 작업을 처리하기 위해서는 Future의 도움을 받아야한다.
 
+```dart
+Future getImage() async {
+    File image = await ImagePicker.pickImage(
+        source: ImageSource.gallery);
+    setState(() {
+      _image = image;
+    });
 }
 ```
-이미지를 갤러리에서 가져온다던가 카메라로 찍은 이미지를 가져오는 행위는 오래걸리는 작업이다. 오래걸리는 작업을 처리하기 위해서는 Future의 도움을 받아야한다.
+
+`ImagePicker.pickImage` 함수를 호출하면 이미지를 `File`형태로 불러올 수 있다. 이미지를 어디서 불러올 지에 대한 값으로 `source`를 파라미터로 넣어주어야 하는데 `ImageSource.gallery` 혹은 `ImageSource.camera`를 사용할 수 있다. 그렇게 불러온 image를 class의 _image에 넣어주면 된다.
+
+이미지를 실제로 보여주고 싶다면 `Image.file`위젯을 사용해서 값을 전달해주면된다.
