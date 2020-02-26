@@ -37,3 +37,36 @@ Future getImage() async {
 `ImagePicker.pickImage` 함수를 호출하면 이미지를 `File`형태로 불러올 수 있다. 이미지를 어디서 불러올 지에 대한 값으로 `source`를 파라미터로 넣어주어야 하는데 `ImageSource.gallery` 혹은 `ImageSource.camera`를 사용할 수 있다. 그렇게 불러온 image를 class의 _image에 넣어주면 된다.
 
 이미지를 실제로 보여주고 싶다면 `Image.file`위젯을 사용해서 값을 전달해주면된다.
+
+이렇게 불러온 이미지를 서버에 전송하기 위해서 `dio`라는 플러그인을 사용한다.
+[dio](https://pub.dev/packages/dio) 를 `pubspec.yaml`에 추가해준다.
+```yaml
+dependencies:
+
+  dio: ^3.0.9
+```
+이제 실제 서버와 통신하기 위해서 서버의 주소를 class안에 저장해둔다.
+```dart
+String url = 'http://ec2-13-125-153-38.ap-northeast-2.compute.amazonaws.com:5000';
+```
+이 주소는 aws에 임시로 열어둔 서버이다. 불러온 이미지를 선택하면 업로드 함수가 실행되도록 화면 탭이 감지되는 위젯으로 감싸준다.
+```dart
+GestureDetector(
+  onTapUp: (TapUpDetails details) {
+    uploadImage();
+  },
+  child: Image.file(_image))
+```
+
+```dart
+Future<void> uploadImage() async {
+  FormData formData = FormData.fromMap({
+    "image": await MultipartFile.fromFile(_image.path,
+        filename: '${DateTime.now()}.jpg'),
+  });
+  Dio dio = new Dio();
+  Response response = await dio.post("$url/upload", data: formData);
+  print(response);
+}
+```
+해당 url주소로 이미지를 전송하는 함수이다.
