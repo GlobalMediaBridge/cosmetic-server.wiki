@@ -14,3 +14,17 @@ dependencies:
 ```
 
 `image_picker`를 사용하면 카메라, 갤러리에서 이미지를 불러올 수 있다. 불러온 이미지는 변경될 수 있는 값이기 때문에 `StatefulWidget`을 만들어준다.
+
+class 내부에서 불러온 이미지를 저장할 변수를 만들어준다.
+```dart
+File _image;
+```
+
+`FloatingActionButton`을 만들고 버튼이 눌렸을 때 이미지를 가져오는 함수를 실행하도록 한다. class내부에서 이미지를 가져오는 함수 `getImage`를 만들어준다.
+
+```dart
+void getImage(){
+
+}
+```
+이미지를 갤러리에서 가져온다던가 카메라로 찍은 이미지를 가져오는 행위는 오래걸리는 작업이다. 오래걸리는 작업을 처리하기 위해서는 Future의 도움을 받아야한다.
