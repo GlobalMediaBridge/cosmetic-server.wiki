@@ -1,5 +1,6 @@
 https://yjucho1.github.io/tensorflow/tensorflow-serving/
 https://www.tensorflow.org/guide/saved_model
+https://github.com/tensorflow/serving/blob/master/tensorflow_serving/tools/docker/Dockerfile
 
 텐서플로우로 작성된 모델을 저장
 
@@ -11,7 +12,14 @@ nohup tensorflow_model_server \
 ```
 
 ```
-$ tensorflow_model_server \
+tensorflow_model_server \
  --model_base_path=/keras-and-tensorflow-serving/my_image_classifier \
  --rest_api_port=9000 --model_name=ImageClassifier
+```
+
+```
+tensorflow_model_server --port=8500 --rest_api_port=8501 \
+--model_name=${MODEL_NAME} --model_base_path=${MODEL_BASE_PATH}/${MODEL_NAME} \
+"$@"' > /usr/bin/tf_serving_entrypoint.sh \
+&& chmod +x /usr/bin/tf_serving_entrypoint.sh
 ```
