@@ -3,7 +3,10 @@ https://www.tensorflow.org/guide/saved_model
 https://github.com/tensorflow/serving/blob/master/tensorflow_serving/tools/docker/Dockerfile
 
 텐서플로우로 작성된 모델을 저장
-
+```
+tf.saved_model.save(모델클래스, 경로)
+```
+명령을 통해 tensorflow server로 배포
 ```
 nohup tensorflow_model_server \
   --rest_api_port=8501 \
@@ -24,6 +27,5 @@ tensorflow_model_server --port=8500 --rest_api_port=8501 \
 && chmod +x /usr/bin/tf_serving_entrypoint.sh
 ```
 
-위 명령을 통해 tensorflow server로 배포
 
 배포 된 곳의 주소 http://localhost:<--rest_api_port>/v1/models/<--model_name>:predict
