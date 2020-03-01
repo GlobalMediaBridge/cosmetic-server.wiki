@@ -25,3 +25,5 @@ tensorflow_model_server --port=8500 --rest_api_port=8501 \
 ```
 
 위 명령을 통해 tensorflow server로 배포
+
+배포 된 곳의 주소 http://localhost:<--rest_api_port>/v1/models/<--model_name>:predict
