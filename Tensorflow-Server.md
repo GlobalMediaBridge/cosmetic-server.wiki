@@ -6,6 +6,8 @@ https://github.com/tensorflow/serving/blob/master/tensorflow_serving/tools/docke
 ```
 tf.saved_model.save(모델클래스, 경로)
 ```
+해당 경로에 pb파일이 생성됨
+
 명령을 통해 tensorflow server로 배포
 ```
 nohup tensorflow_model_server \
